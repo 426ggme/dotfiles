@@ -1,18 +1,18 @@
 :root {
   --cc-bg: #{{ .theme.colors.background }};
   --noti-border-color: #{{ .theme.colors.border }};
-  --noti-bg: 36, 39, 40;
+  --noti-bg: {{ .theme.colors.surface_rgb }};
   --noti-bg-alpha: 1;
   --noti-bg-darker: #{{ .theme.colors.background }};
   --noti-bg-hover: #{{ .theme.colors.surface_hover }};
-  --noti-bg-focus: #{{ .theme.colors.accent }};
+  --noti-bg-focus: #{{ .theme.colors.surface_hover }};
   --noti-close-bg: #{{ .theme.colors.surface_hover }};
   --noti-close-bg-hover: #{{ .theme.colors.accent }};
   --text-color: #{{ .theme.colors.foreground }};
   --text-color-disabled: #{{ .theme.colors.muted }};
   --bg-selected: #{{ .theme.colors.accent }};
   --border: 1px solid var(--noti-border-color);
-  --border-radius: {{ .theme.radius }}px;
+  --border-radius: {{ .theme.radius_large }}px;
   --notification-shadow: none;
   --font-size-body: {{ .theme.font_size }}px;
   --font-size-summary: 14px;
@@ -50,13 +50,13 @@
 .widget-title > button,
 .widget-dnd switch,
 .widget-dnd switch slider {
-  border-radius: {{ .theme.radius }}px;
+  border-radius: {{ .theme.radius_small }}px;
   box-shadow: none;
 }
 
 .widget-title > button:hover,
 .widget-dnd switch:checked {
-  color: #{{ .theme.colors.foreground_strong }};
+  color: #{{ .theme.colors.on_accent }};
   background: #{{ .theme.colors.accent }};
 }
 
