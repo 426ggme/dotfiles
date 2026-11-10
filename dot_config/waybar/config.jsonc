@@ -24,10 +24,11 @@
   },
   "group/system": {
     "orientation": "horizontal",
-    "modules": ["network", "wireplumber", "tray", "custom/power"]
+    "modules": ["network", "wireplumber", "tray", "custom/notifications", "custom/power"]
   },
   "hyprland/workspaces": {
     "format": "{name}",
+    "disable-scroll": true,
     "on-click": "activate"
   },
   "hyprland/window": {
@@ -56,9 +57,7 @@
     },
     "on-click": "playerctl play-pause",
     "on-click-middle": "playerctl previous",
-    "on-click-right": "playerctl next",
-    "on-scroll-up": "playerctl next",
-    "on-scroll-down": "playerctl previous"
+    "on-click-right": "playerctl next"
   },
   "custom/media-next": {
     "format": "󰒭",
@@ -68,8 +67,9 @@
   "wireplumber": {
     "format": "󰕾 {volume}%",
     "format-muted": "󰝟 mute",
-    "scroll-step": 2,
     "max-volume": 100,
+    "on-scroll-up": "",
+    "on-scroll-down": "",
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
@@ -86,13 +86,33 @@
     "tooltip-format": "<big>{:%Y年 %m月}</big>\n<tt>{calendar}</tt>",
     "calendar": {
       "mode": "month",
-      "weeks-pos": "right",
-      "on-scroll": 1
+      "weeks-pos": "right"
     },
+    "on-scroll-up": "",
+    "on-scroll-down": "",
     "on-click": "zenity --calendar --title=Calendar"
   },
   "tray": {
     "spacing": 8
+  },
+  "custom/notifications": {
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫",
+      "none": "󰂜",
+      "dnd-notification": "󰂠",
+      "dnd-none": "󰂛",
+      "inhibited-notification": "󰂛",
+      "inhibited-none": "󰂛",
+      "dnd-inhibited-notification": "󰂛",
+      "dnd-inhibited-none": "󰂛"
+    },
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true,
+    "tooltip": true
   },
   "custom/power": {
     "format": "󰐥",
