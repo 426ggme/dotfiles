@@ -23,36 +23,36 @@ family = "PlemolJP Console NF"
 family = "PlemolJP Console NF"
 
 [colors.primary]
-background = "#262626"
-foreground = "#e0e0e0"
+background = "#{{ .theme.colors.background }}"
+foreground = "#{{ .theme.colors.foreground }}"
 
 [colors.cursor]
-text = "#262626"
-cursor = "#ffffff"
+text = "#{{ .theme.colors.on_accent }}"
+cursor = "#{{ .theme.colors.accent }}"
 
 [colors.selection]
 text = "CellForeground"
-background = "#444444"
+background = "#{{ .theme.colors.border }}"
 
 [colors.normal]
-black   = "#1c1c1c"
+black   = "#{{ .theme.colors.background }}"
 red     = "#d75f5f"
 green   = "#87af87"
 yellow  = "#dfaf87"
 blue    = "#87afd7"
 magenta = "#af87af"
 cyan    = "#87afaf"
-white   = "#bcbcbc"
+white   = "#{{ .theme.colors.foreground }}"
 
 [colors.bright]
-black   = "#444444"
+black   = "#{{ .theme.colors.border }}"
 red     = "#ff8787"
 green   = "#afd7af"
 yellow  = "#ffdfaf"
 blue    = "#afd7ff"
 magenta = "#dfafdf"
 cyan    = "#afd7d7"
-white   = "#eeeeee"
+white   = "#{{ .theme.colors.foreground_strong }}"
 
 [scrolling]
 history = 10000
@@ -67,4 +67,3 @@ bindings = [
 
 [env]
 TERM = "xterm-256color"
-

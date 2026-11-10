@@ -1,0 +1,364 @@
+{
+  // =============================
+  // 基本設定（VS Code Core）
+  // =============================
+  "files.autoSave": "afterDelay",
+  "editor.fontFamily": "PlemolJP Console NF",
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  // 区切り文字の設定
+  "editor.wordSeparators": "./\\()\"'-:,.;<>~!@#$%^&*|+=[]{}`~?　、。「」【】『』（）！？てにをはがのともへでや",
+  "files.associations": {
+    "*.h": "c",
+    "config": "ssh_config"
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/*.dvi": true,
+    "**/*.aux": true,
+    "**/*.fls": true,
+    "**/*.atfi": true,
+    "**/*.nav": true,
+    "**/*.snm": true,
+    "**/*.toc": true,
+    "**/*.asv": true,
+    "**/*.stderr": true,
+    "**/*.stdout": true,
+    "**/_minted-*/": true,
+    "**/_markdown_*/": true,
+    "**/pythontex-files-*/": true,
+    "**/*.pytxcode": true,
+    "**/*.markdown.in": true,
+    "**/*.markdown.lua": true,
+    "**/*.fdb_latexmk": true,
+    "**/*.synctex.gz": true,
+    "**/*.synctex(busy)": true,
+    "**/__latexindent_temp.tex": true,
+    "**/*.pyg": true,
+    "**/*.log": false,
+    "**/*.out": false,
+    "**/*.bbl": true,
+    "**/*.blg": true,
+    "**/*.bcf": true,
+    "**/*-blx.bib": true,
+    "**/*.run.xml": true,
+    "**/*.texmfcache": true,
+    "**/svg-inkscape*": true,
+    "**/desktop.ini": true
+  },
+  "workbench.startupEditor": "none",
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.pdf": "pdf.preview",
+    "*.txt": "default"
+  },
+  "chat.tips.enabled": false,
+  "keyboard.dispatch": "keyCode",
+  // デフォルトで十分/安全側のためコメントアウト
+  // "explorer.confirmDragAndDrop": false, // 誤操作防止の確認は既定ONが安全
+  // "explorer.confirmDelete": false, // 削除確認は既定ONのままが安全
+  // "security.workspace.trust.enabled": false, // ワークスペース信頼を無効化すると保護機構が弱まるため既定推奨
+  // "terminal.integrated.enableMultiLinePasteWarning": false, // 長文貼り付け警告は誤実行防止に有効
+  // =============================
+  // Git
+  // =============================
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.suggestSmartCommit": false,
+  "git.openRepositoryInParentFolders": "never",
+  // =============================
+  // JavaScript / TypeScript
+  // =============================
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  // =============================
+  // Python / Jupyter
+  // =============================
+  "python.analysis.typeCheckingMode": "basic",
+  "jupyter.askForKernelRestart": false,
+  "notebook.markup.fontSize": 12,
+  // =============================
+  // Remote - SSH
+  // =============================
+  "remote.SSH.remotePlatform": {
+    "sol": "linux",
+    "ced": "linux",
+    "ied": "linux",
+    "pin": "linux"
+  },
+  // =============================
+  // VSCodeVim
+  // =============================
+  "vim.useSystemClipboard": true,
+  "vim.useCtrlKeys": false,
+  "vim.handleKeys": {
+    "[": false,
+    "]": false,
+    "Ctrl+[": false,
+    "Ctrl+]": false
+  },
+  "vim.insertModeKeyBindings": [
+    {
+      "before": [
+        "j",
+        "j"
+      ],
+      "after": [
+        "<Esc>"
+      ]
+    }
+  ],
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": [
+        "J"
+      ],
+      "after": [
+        "1",
+        "0",
+        "j"
+      ]
+    },
+    {
+      "before": [
+        "K"
+      ],
+      "after": [
+        "1",
+        "0",
+        "k"
+      ]
+    },
+    {
+      "before": [
+        "x"
+      ],
+      "after": [
+        "\"",
+        "_",
+        "x"
+      ]
+    }
+  ],
+  // =============================
+  // GitHub Copilot
+  // =============================
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": true,
+    "markdown": true,
+    "scminput": false,
+    "astro": true
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  // =============================
+  // LaTeX Workshop
+  // =============================
+  "[latex]": {},
+  // latex-workshop.latex.tools: Tool の定義（~/.latexmkrc の設定を利用）
+  "latex-workshop.latex.tools": [
+    // latexmk を直接呼び出し、エンジン選択は ~/.latexmkrc 側に委譲
+    {
+      "name": "latexmk",
+      "command": "/usr/local/texlive/2026/bin/x86_64-linux/latexmk",
+      "args": [
+        "%DOC%"
+      ],
+      "env": {
+        "PATH": "/usr/local/texlive/2026/bin/x86_64-linux:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  ],
+  // latex-workshop.latex.recipes: Recipe の定義
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (use ~/.latexmkrc)",
+      "tools": [
+        "latexmk"
+      ]
+    }
+  ],
+  // latex-workshop.latex.clean.fileTypes: クリーンアップ時に削除されるファイルの拡張子
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux",
+    "*.bbl",
+    "*.blg",
+    "*.idx",
+    "*.ind",
+    "*.lof",
+    "*.lot",
+    "*.out",
+    "*.toc",
+    "*.acn",
+    "*.acr",
+    "*.alg",
+    "*.glg",
+    "*.glo",
+    "*.gls",
+    "*.ist",
+    "*.fls",
+    "*.log",
+    "*.fdb_latexmk",
+    "*.synctex.gz",
+    // for Beamer files
+    "_minted*",
+    "*.nav",
+    "*.snm",
+    "*.vrb"
+  ],
+  "latex-workshop.latex.autoClean.run": "never", // ビルド時に自動クリーンアップ
+  "latex-workshop.view.pdf.viewer": "tab", // PDF ビューアをタブで開く
+  "latex-workshop.latex.autoBuild.run": "never", // ファイル保存時に自動ビルド
+  "latex-workshop.intellisense.package.enabled": true, // パッケージの補完を有効にする
+  "latex-workshop.chktex.enabled": false,
+  // =============================
+  // C/C++ Extension
+  // =============================
+  "C_Cpp.files.exclude": {
+    "**/.vscode": true,
+    "**/.vs": true
+  },
+  // =============================
+  // Makefile Tools
+  // =============================
+  "makefile.configureOnOpen": true,
+  // =============================
+  // Markdown / Markdown PDF
+  // =============================
+  "markdown.preview.fontFamily": "PlemolJP Console NF",
+  // "markdown-pdf.styles": [
+  //   "C:\\Users\\kajino\\Documents\\pdf-style.css"
+  // ], // Linux環境では Windows パスが無効なため
+  // =============================
+  // Terminal
+  // =============================
+  "terminal.integrated.suggest.enabled": false,
+  // "terminal.integrated.profiles.windows": {
+  //   "PowerShell": {
+  //     "source": "PowerShell",
+  //     "icon": "terminal-powershell"
+  //   },
+  //   "Command Prompt": {
+  //     "path": [
+  //       "${env:windir}\\Sysnative\\cmd.exe",
+  //       "${env:windir}\\System32\\cmd.exe"
+  //     ],
+  //     "args": [],
+  //     "icon": "terminal-cmd"
+  //   },
+  //   "Git Bash": {
+  //     "source": "Git Bash"
+  //   },
+  //   "Ubuntu (WSL)": {
+  //     "path": "C:\\WINDOWS\\System32\\wsl.exe",
+  //     "args": [
+  //       "-d",
+  //       "Ubuntu"
+  //     ]
+  //   }
+  // }, // Linuxホスト上では参照されないため
+  // "terminal.integrated.defaultProfile.windows": "PowerShell", // Linuxでは未使用
+  // =============================
+  // その他拡張機能
+  // =============================
+  "redhat.telemetry.enabled": true,
+  "chat.checkpoints.enabled": false,
+  "explorer.confirmDragAndDrop": false,
+  "chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://registry.terraform.io": {
+      "approveRequest": true,
+      "approveResponse": false
+    }
+  },
+  "markdown-pdf.displayHeaderFooter": false,
+  "editor.editContext": false,
+  "geminicodeassist.project": "absolute-chord-6rwfn",
+  "geminicodeassist.agentDebugMode": true,
+  "geminicodeassist.agentYoloMode": true,
+  "explorer.confirmDelete": false,
+  "security.workspace.trust.untrustedFiles": "open",
+  "chat.editor.fontFamily": "PlemolJP Console NF",
+  "chat.fontFamily": "PlemolJP Console NF",
+  "debug.console.fontFamily": "PlemolJP Console NF",
+  "scm.inputFontFamily": "PlemolJP Console NF",
+  "terminal.integrated.fontFamily": "PlemolJP Console NF",
+  "notebook.markup.fontFamily": "PlemolJP Console NF",
+  "notebook.output.fontFamily": "PlemolJP Console NF",
+  "terminal.integrated.fontLigatures.enabled": true,
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "chatgpt.openOnStartup": true,
+  "editor.unicodeHighlight.allowedCharacters": {
+    "，": true,
+    "．": true
+  },
+  "chatgpt.composerEnterBehavior": "cmdAlways",
+  "workbench.colorTheme": "Default Dark Modern",
+  "workbench.colorCustomizations": {
+    "foreground": "#{{ .theme.colors.foreground }}",
+    "descriptionForeground": "#{{ .theme.colors.muted }}",
+    "focusBorder": "#{{ .theme.colors.accent }}",
+    "contrastBorder": "#{{ .theme.colors.border }}",
+    "activityBar.background": "#{{ .theme.colors.background }}",
+    "activityBar.foreground": "#{{ .theme.colors.foreground_strong }}",
+    "activityBar.inactiveForeground": "#{{ .theme.colors.muted }}",
+    "activityBarBadge.background": "#{{ .theme.colors.accent }}",
+    "activityBarBadge.foreground": "#{{ .theme.colors.on_accent }}",
+    "sideBar.background": "#{{ .theme.colors.surface }}",
+    "sideBar.foreground": "#{{ .theme.colors.foreground }}",
+    "sideBar.border": "#{{ .theme.colors.border }}",
+    "sideBarSectionHeader.background": "#{{ .theme.colors.surface_hover }}",
+    "editor.background": "#{{ .theme.colors.background }}",
+    "editor.foreground": "#{{ .theme.colors.foreground }}",
+    "editorGroupHeader.tabsBackground": "#{{ .theme.colors.surface }}",
+    "editorGroup.border": "#{{ .theme.colors.border }}",
+    "tab.activeBackground": "#{{ .theme.colors.background }}",
+    "tab.inactiveBackground": "#{{ .theme.colors.surface }}",
+    "tab.activeBorderTop": "#{{ .theme.colors.accent }}",
+    "titleBar.activeBackground": "#{{ .theme.colors.background }}",
+    "titleBar.inactiveBackground": "#{{ .theme.colors.surface }}",
+    "statusBar.background": "#{{ .theme.colors.surface }}",
+    "statusBar.foreground": "#{{ .theme.colors.foreground }}",
+    "statusBar.noFolderBackground": "#{{ .theme.colors.surface }}",
+    "panel.background": "#{{ .theme.colors.background }}",
+    "panel.border": "#{{ .theme.colors.border }}",
+    "input.background": "#{{ .theme.colors.surface }}",
+    "input.foreground": "#{{ .theme.colors.foreground }}",
+    "input.border": "#{{ .theme.colors.border }}",
+    "dropdown.background": "#{{ .theme.colors.surface }}",
+    "dropdown.foreground": "#{{ .theme.colors.foreground }}",
+    "dropdown.border": "#{{ .theme.colors.border }}",
+    "list.activeSelectionBackground": "#{{ .theme.colors.accent }}",
+    "list.activeSelectionForeground": "#{{ .theme.colors.on_accent }}",
+    "list.inactiveSelectionBackground": "#{{ .theme.colors.surface_hover }}",
+    "list.hoverBackground": "#{{ .theme.colors.surface_hover }}",
+    "button.background": "#{{ .theme.colors.accent }}",
+    "button.foreground": "#{{ .theme.colors.on_accent }}",
+    "button.hoverBackground": "#{{ .theme.colors.accent_hover }}",
+    "badge.background": "#{{ .theme.colors.accent }}",
+    "badge.foreground": "#{{ .theme.colors.on_accent }}",
+    "editor.selectionBackground": "#{{ .theme.colors.border }}",
+    "editor.lineHighlightBackground": "#{{ .theme.colors.surface }}",
+    "terminal.background": "#{{ .theme.colors.background }}",
+    "terminal.foreground": "#{{ .theme.colors.foreground }}"
+  },
+  "update.showReleaseNotes": false,
+  "chat.viewSessions.orientation": "stacked",
+  // Linux環境では通常不要
+  // "security.allowedUNCHosts": [
+  //   "wsl.localhost"
+  // ] // UNC共有許可は主に Windows/WSL 向け
+}
