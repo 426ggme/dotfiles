@@ -1,0 +1,9 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "control-center-width": 420,
+  "notification-window-width": 420,
+  "transition-time": 100,
+  "widgets": ["title", "dnd", "notifications"]
+}

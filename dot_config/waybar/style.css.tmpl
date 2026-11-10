@@ -1,0 +1,58 @@
+* {
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  font-family: "{{ .theme.font_family }}";
+  font-size: {{ .theme.font_size }}px;
+}
+
+window#waybar {
+  background: #{{ .theme.colors.background }};
+  color: #{{ .theme.colors.foreground }};
+}
+
+#workspaces button {
+  min-width: 28px;
+  padding: 0 7px;
+  color: #{{ .theme.colors.muted }};
+  background: transparent;
+  border-radius: {{ .theme.radius }}px;
+}
+
+#workspaces button:hover {
+  color: #{{ .theme.colors.foreground }};
+  background: #{{ .theme.colors.surface }};
+}
+
+#workspaces button.active {
+  color: #{{ .theme.colors.foreground_strong }};
+  background: #{{ .theme.colors.accent }};
+}
+
+#window,
+#mpris,
+#wireplumber,
+#network,
+#battery,
+#clock,
+#tray,
+#custom-notifications {
+  padding: 0 8px;
+}
+
+#window,
+#mpris.paused,
+#network.disconnected {
+  color: #{{ .theme.colors.muted }};
+}
+
+#mpris.playing {
+  color: #{{ .theme.colors.foreground }};
+}
+
+tooltip {
+  color: #{{ .theme.colors.foreground }};
+  background: #{{ .theme.colors.surface }};
+  border: 1px solid #{{ .theme.colors.border }};
+  border-radius: {{ .theme.radius }}px;
+}

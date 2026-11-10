@@ -1,0 +1,52 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["mpris"],
+  "modules-right": ["wireplumber", "network", "battery", "clock", "tray", "custom/notifications"],
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate"
+  },
+  "hyprland/window": {
+    "max-length": 48
+  },
+  "mpris": {
+    "format": "{dynamic}",
+    "format-paused": "{dynamic}",
+    "tooltip-format": "{artist} — {title}\n{album}",
+    "dynamic-order": ["artist", "title"],
+    "dynamic-importance-order": ["title", "artist"],
+    "dynamic-separator": " — ",
+    "artist-len": 24,
+    "title-len": 36,
+    "album-len": 0,
+    "dynamic-len": 56
+  },
+  "wireplumber": {
+    "format": "VOL {volume}%",
+    "format-muted": "VOL mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+  "network": {
+    "format-wifi": "{essid}",
+    "format-ethernet": "LAN",
+    "format-disconnected": "offline"
+  },
+  "battery": {
+    "format": "BAT {capacity}%"
+  },
+  "clock": {
+    "format": "{:%m-%d %H:%M}",
+    "tooltip-format": "{:%Y-%m-%d %A}"
+  },
+  "tray": {
+    "spacing": 8
+  },
+  "custom/notifications": {
+    "format": "NOTI",
+    "tooltip": false,
+    "on-click": "swaync-client -t"
+  }
+}

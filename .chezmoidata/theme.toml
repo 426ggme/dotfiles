@@ -1,0 +1,15 @@
+[theme]
+font_family = "Noto Sans CJK JP"
+font_size = 13
+radius = 4
+
+[theme.colors]
+background = "181a1b"
+surface = "242728"
+surface_hover = "2e3333"
+foreground = "d9dedd"
+foreground_strong = "f4f8f7"
+muted = "8b9593"
+border = "404746"
+accent = "356f70"
+accent_hover = "437d7e"

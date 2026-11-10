@@ -1,0 +1,66 @@
+:root {
+  --cc-bg: #{{ .theme.colors.background }};
+  --noti-border-color: #{{ .theme.colors.border }};
+  --noti-bg: 36, 39, 40;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #{{ .theme.colors.background }};
+  --noti-bg-hover: #{{ .theme.colors.surface_hover }};
+  --noti-bg-focus: #{{ .theme.colors.accent }};
+  --noti-close-bg: #{{ .theme.colors.surface_hover }};
+  --noti-close-bg-hover: #{{ .theme.colors.accent }};
+  --text-color: #{{ .theme.colors.foreground }};
+  --text-color-disabled: #{{ .theme.colors.muted }};
+  --bg-selected: #{{ .theme.colors.accent }};
+  --border: 1px solid var(--noti-border-color);
+  --border-radius: {{ .theme.radius }}px;
+  --notification-shadow: none;
+  --font-size-body: {{ .theme.font_size }}px;
+  --font-size-summary: 14px;
+  --hover-tranistion: none;
+  --group-collapse-tranistion: none;
+}
+
+* {
+  font-family: "{{ .theme.font_family }}";
+}
+
+.control-center {
+  border-left: 1px solid var(--noti-border-color);
+}
+
+.notification-row .notification-background {
+  padding: 5px 8px;
+}
+
+.notification-row .notification-background .notification {
+  box-shadow: none;
+}
+
+.notification-row:focus,
+.notification-group:focus {
+  background: transparent;
+}
+
+.notification-row:focus .notification,
+.notification-group:focus .notification {
+  border-color: #{{ .theme.colors.accent }};
+}
+
+.close-button,
+.widget-title > button,
+.widget-dnd switch,
+.widget-dnd switch slider {
+  border-radius: {{ .theme.radius }}px;
+  box-shadow: none;
+}
+
+.widget-title > button:hover,
+.widget-dnd switch:checked {
+  color: #{{ .theme.colors.foreground_strong }};
+  background: #{{ .theme.colors.accent }};
+}
+
+.widget {
+  margin: 6px 8px;
+  padding: 6px 8px;
+}

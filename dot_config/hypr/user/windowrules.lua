@@ -1,4 +1,4 @@
--- User window rules. This file is not managed by DMS.
+-- User window rules.
 
 hl.window_rule({
 	match = { class = "^(thunar|Thunar|org\\.xfce\\.Thunar)$" },
