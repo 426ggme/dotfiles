@@ -2,21 +2,30 @@
   min-height: 0;
   border: none;
   border-radius: 0;
-  font-family: "{{ .theme.font_family }}";
+  font-family: "{{ .theme.font_family }}", "Symbols Nerd Font";
   font-size: {{ .theme.font_size }}px;
 }
 
 window#waybar {
-  background: #{{ .theme.colors.background }};
+  background: transparent;
   color: #{{ .theme.colors.foreground }};
+}
+
+#left,
+#media,
+#date,
+#system {
+  background: #{{ .theme.colors.surface }};
+  border: 1px solid #{{ .theme.colors.border }};
+  border-radius: 6px;
 }
 
 #workspaces button {
   min-width: 28px;
-  padding: 0 7px;
+  padding: 0 8px;
   color: #{{ .theme.colors.muted }};
   background: transparent;
-  border-radius: {{ .theme.radius }}px;
+  border-radius: 5px;
 }
 
 #workspaces button:hover {
@@ -30,14 +39,15 @@ window#waybar {
 }
 
 #window,
+#custom-media-prev,
 #mpris,
+#custom-media-next,
 #wireplumber,
 #network,
-#battery,
 #clock,
 #tray,
-#custom-notifications {
-  padding: 0 8px;
+#custom-power {
+  padding: 0 9px;
 }
 
 #window,
@@ -46,8 +56,31 @@ window#waybar {
   color: #{{ .theme.colors.muted }};
 }
 
+#custom-media-prev,
+#custom-media-next,
+#custom-power {
+  color: #{{ .theme.colors.muted }};
+}
+
+#custom-media-prev:hover,
+#mpris:hover,
+#custom-media-next:hover,
+#wireplumber:hover,
+#network:hover,
+#clock:hover,
+#custom-power:hover {
+  color: #{{ .theme.colors.foreground_strong }};
+  background: #{{ .theme.colors.surface_hover }};
+  border-radius: 5px;
+}
+
 #mpris.playing {
   color: #{{ .theme.colors.foreground }};
+}
+
+#custom-power:hover {
+  color: #{{ .theme.colors.foreground_strong }};
+  background: #{{ .theme.colors.accent }};
 }
 
 tooltip {

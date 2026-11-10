@@ -1,52 +1,102 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 30,
-  "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["mpris"],
-  "modules-right": ["wireplumber", "network", "battery", "clock", "tray", "custom/notifications"],
+  "height": 32,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 10,
+  "fixed-center": true,
+  "modules-left": ["group/left"],
+  "modules-center": ["group/media", "group/date"],
+  "modules-right": ["group/system"],
+  "group/left": {
+    "orientation": "horizontal",
+    "modules": ["hyprland/workspaces", "hyprland/window"]
+  },
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": ["custom/media-prev", "mpris", "custom/media-next"]
+  },
+  "group/date": {
+    "orientation": "horizontal",
+    "modules": ["clock"]
+  },
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": ["network", "wireplumber", "tray", "custom/power"]
+  },
   "hyprland/workspaces": {
     "format": "{name}",
     "on-click": "activate"
   },
   "hyprland/window": {
-    "max-length": 48
+    "max-length": 56
+  },
+  "custom/media-prev": {
+    "format": "󰒮",
+    "tooltip": false,
+    "on-click": "playerctl previous"
   },
   "mpris": {
-    "format": "{dynamic}",
-    "format-paused": "{dynamic}",
+    "format": "{status_icon} {dynamic}",
+    "format-paused": "{status_icon} {dynamic}",
     "tooltip-format": "{artist} — {title}\n{album}",
     "dynamic-order": ["artist", "title"],
     "dynamic-importance-order": ["title", "artist"],
     "dynamic-separator": " — ",
-    "artist-len": 24,
-    "title-len": 36,
+    "artist-len": 28,
+    "title-len": 44,
     "album-len": 0,
-    "dynamic-len": 56
+    "dynamic-len": 72,
+    "status-icons": {
+      "playing": "󰏤",
+      "paused": "󰐊",
+      "stopped": "󰐊"
+    },
+    "on-click": "playerctl play-pause",
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+  "custom/media-next": {
+    "format": "󰒭",
+    "tooltip": false,
+    "on-click": "playerctl next"
   },
   "wireplumber": {
-    "format": "VOL {volume}%",
-    "format-muted": "VOL mute",
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰝟 mute",
+    "scroll-step": 2,
+    "max-volume": 100,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
   "network": {
-    "format-wifi": "{essid}",
-    "format-ethernet": "LAN",
-    "format-disconnected": "offline"
-  },
-  "battery": {
-    "format": "BAT {capacity}%"
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-disconnected": "󰤭 offline",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "on-click": "alacritty -e nmtui"
   },
   "clock": {
-    "format": "{:%m-%d %H:%M}",
-    "tooltip-format": "{:%Y-%m-%d %A}"
+    "format": "󰃭 {:%Y-%m-%d  %H:%M}",
+    "tooltip-format": "<big>{:%Y年 %m月}</big>\n<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1
+    },
+    "on-click": "zenity --calendar --title=Calendar"
   },
   "tray": {
     "spacing": 8
   },
-  "custom/notifications": {
-    "format": "NOTI",
+  "custom/power": {
+    "format": "󰐥",
     "tooltip": false,
-    "on-click": "swaync-client -t"
+    "on-click": "~/.config/hypr/scripts/powermenu.sh"
   }
 }
