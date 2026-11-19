@@ -107,7 +107,7 @@ Host github.com
     IdentitiesOnly yes
 
 Host gitlab.com
-    HostName github.com
+    HostName gitlab.com
     User git
-    IdentityFile ~/.ssh/id_ed25519_gitlab
+    IdentityFile ~/.ssh/id_ed25519_github
     IdentitiesOnly yes
