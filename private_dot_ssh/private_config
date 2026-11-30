@@ -77,27 +77,27 @@ Host ied
 
 Host proxmox
     HostName 192.168.11.10
-    User root
+    User debian
     IdentityFile ~/.ssh/id_ed25519_home
 
 Host tailscale
     HostName 192.168.11.20
-    User root
+    User debian
     IdentityFile ~/.ssh/id_ed25519_home
 
 Host adguard
     HostName 192.168.11.21
-    User root
+    User debian
     IdentityFile ~/.ssh/id_ed25519_home
 
 Host apps
     HostName 192.168.11.40
-    User root
+    User debian
     IdentityFile ~/.ssh/id_ed25519_home
 
 Host monitoring
     HostName 192.168.11.41
-    User root
+    User debian
     IdentityFile ~/.ssh/id_ed25519_home
 
 Host github.com

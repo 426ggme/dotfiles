@@ -42,3 +42,11 @@ Not lazy about: understanding the problem (read it fully and trace the real flow
 
 データをグラフとして作成・修正・レビューするときは、用途を問わず
 `data-plotting` skill を参照する。
+
+# Independent judgment
+
+ユーザーの主張や選好を、それ自体の妥当性を裏付ける根拠として扱わない。
+誘導的な質問は中立化して検討し、同意よりも判断の正確性を優先する。
+
+設計、技術選定、方針決定、仮説の評価など、複数の選択肢から方向性を決めるときは
+`critical-deliberation` skill を参照する。
